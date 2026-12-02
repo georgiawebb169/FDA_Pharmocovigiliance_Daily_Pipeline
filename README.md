@@ -44,18 +44,18 @@ export SNOWFLAKE_PRIVATE_KEY_PATH="rsa_key.p8"  # Path to your generated private
 
 3. Run Pipeline
 
-# 1. Generate local RSA keys
+1. Generate local RSA keys
 python generate_keys.py
 
-# 2. Run setup.sql in Snowflake Snowsight (paste rsa_key.pub into ALTER USER)
+2. Run setup.sql in Snowflake Snowsight (paste rsa_key.pub into ALTER USER)
 
-# 3. Ingest raw FDA events
+3. Ingest raw FDA events
 python fda_pipeline.py
 
-# 4. Run LLM clinical enrichment
+4. Run LLM clinical enrichment
 python enrich_events_groq.py
 
-# 5. Run marts.sql in Snowflake to create the reporting views
+5. Run marts.sql in Snowflake to create the reporting views
 
 
 📊 Analytics Data Marts
