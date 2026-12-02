@@ -17,7 +17,7 @@ Generative AI / LLMOps: Groq API, structured JSON outputs, Pydantic data validat
 Security & Cloud Auth: Cryptography (2048-bit RSA key-pair authentication, PKCS#8), environment variable management
 
 📁 Repository Structure
-
+```text
 ├── generate_keys.py       # Generates 2048-bit RSA key-pair for Snowflake auth
 ├── fda_pipeline.py        # Extracts OpenFDA data and loads to Snowflake RAW (dlt)
 ├── enrich_events_groq.py  # LLM classification job writing to Snowflake ENRICHED
@@ -25,7 +25,7 @@ Security & Cloud Auth: Cryptography (2048-bit RSA key-pair authentication, PKCS#
 ├── marts.sql              # Data Mart views (Summary, Signals, Priority Triage)
 ├── rsa_key.pub            # Public key (Configured on Snowflake user)
 └── README.md
-
+```
 
 🚀 Quickstart
 
