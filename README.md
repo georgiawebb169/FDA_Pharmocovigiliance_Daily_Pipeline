@@ -35,12 +35,12 @@ pip install dlt requests snowflake-connector-python cryptography groq pydantic
 
 
 2. Set Environment Variables
-
+```bash
 export GROQ_API_KEY="your_groq_api_key"
 export SNOWFLAKE_ACCOUNT="your_snowflake_account_locator"
 export SNOWFLAKE_USER="your_snowflake_username"
 export SNOWFLAKE_PRIVATE_KEY_PATH="rsa_key.p8"  # Path to your generated private key (also configure in .dlt/secrets.toml for dlt)
-
+```
 
 3. Run Pipeline
 
