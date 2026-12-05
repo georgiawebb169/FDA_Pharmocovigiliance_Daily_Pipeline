@@ -1,4 +1,5 @@
-import dlt
+import dlt #2data load tool." It is a popular open-source Python library built specifically for loading data from APIs/Python scripts into data warehouses like Snowflake.
+#W Normally, loading API data into Snowflake requires writing CREATE TABLE statements, mapping JSON data types to SQL types, managing connection cursors, and batching inserts. dlt automates all of that—you just feed it Python dictionaries, and it automatically infers the table schema, creates the table in FDA_DB.RAW, and loads the rows.
 import requests
 from datetime import datetime, timedelta
 
