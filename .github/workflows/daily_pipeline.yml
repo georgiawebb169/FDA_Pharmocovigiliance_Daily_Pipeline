@@ -1,4 +1,4 @@
-name: FDA Daily Pipeline
+name: FDA Quarterly Pipeline
 
 on:
   schedule:
