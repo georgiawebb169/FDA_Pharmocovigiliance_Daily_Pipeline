@@ -9,17 +9,23 @@ on:
 
 jobs:
   run-pipeline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest #GitHub Actions spins up a temporary virtual computer (called a runner) in GitHub's cloud every time the workflow triggers using the latest Long-Term Support (LTS) version of Ubuntu Linux.
+# Linux is lightweight, fast to boot, free on GitHub Actions (Windows and macOS runners cost 2x to 10x more GitHub Actions minutes). 
 
+# Because it's an ephemeral (temporary) virtual machine, it starts completely empty and gets destroyed the second the job finishes. That's why you have to check out your code, install Python, install requirements.txt, and create the rsa_key.p8 file from scratch on every single run.
+#steps: (Sequential Tasks) — What happens inside the Ubuntu machine, from top to bottom. If any step fails (throws an exit code other than 0), GitHub immediately stops and skips the remaining steps—unless a step explicitly has if: always() ( Delete RSA Key cleanup step!).
+#uses: (Pre-built GitHub Actions): Reusable code modules written by GitHub or the community.   
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 # Downloads your repository's files (fda_pipeline.py, requirements.txt, etc.) onto the empty Ubuntu runner.
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v5 #Installs Python 3.11 and caches pip packages in GitHub Cloud storage so future runs install dependencies faster.
         with:
           python-version: "3.11"
           cache: "pip"
+
+#run: (Bash Shell Commands): Plain Linux terminal commands executed directly on the Ubuntu machine (pip install -r requirements.txt, python fda_pipeline.py, rm -f rsa_key.p8).
 
       - name: Install dependencies
         run: |
