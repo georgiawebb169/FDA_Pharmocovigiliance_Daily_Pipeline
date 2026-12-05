@@ -25,8 +25,7 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-#run: (Bash Shell Commands): Plain Linux terminal commands executed directly on the Ubuntu machine (pip install -r requirements.txt, python fda_pipeline.py, rm -f rsa_key.p8).
-
+#run: (Bash Shell Commands): Plain Linux terminal commands executed directly on the Ubuntu machine.
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -36,9 +35,15 @@ jobs:
         env:
           SNOWFLAKE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PEM }}
         run: |
-          echo "$SNOWFLAKE_KEY" > rsa_key.p8
+          echo "$SNOWFLAKE_KEY" > rsa_key.p8 
           chmod 600 rsa_key.p8
-
+# Prints the text stored inside the SNOWFLAKE_KEY environment variable. The double quotes preserve the multi-line formatting of the key. The > symbol is a redirect operator. Instead of printing the secret onto the terminal screen (which would expose it in logs), it writes that text straight into a new file named rsa_key.p8 on the Ubuntu runner's disk.
+# chmod (change mode): Changes the read/write/execute permissions on a file in Linux.
+#600: A three-digit permission code representing Owner / Group / Public:
+#6 (Owner = Read + Write): Only the current runner user can read (4) and write (2) the file (4 + 2 = 6).
+# 0 (Group = None): Other users in the same system group have zero access.
+# 0 (Public/Everyone else = None): Any other process or user on the machine has zero access.
+# Cryptographic libraries and SSH/database connectors enforce strict security checks on private keys—if a key file is readable by "everyone" (the default on many systems), they will refuse to use it and throw an "unprotected private key file" error.
       - name: Run Ingestion Pipeline (dlt -> Snowflake)
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
@@ -65,4 +70,5 @@ jobs:
       - name: Delete RSA Key
         if: always()
         run: |
-          rm -f rsa_key.p8
+          rm -f rsa_key.p8 
+# rm (remove): Deletes files or directories from the file system. -f (force): Tells the terminal to ignore nonexistent files and never prompt for confirmation. Without -f, rm rsa_key.p8 would throw a "No such file or directory" error and mark the cleanup step as failed. With -f, it exits cleanly whether the file is there or not. rsa_key.p8: The target filename to delete (your temporary Snowflake private key).
